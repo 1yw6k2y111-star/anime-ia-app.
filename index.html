@@ -492,8 +492,8 @@
       50% { transform: scale(1.08); }
       100% { transform: scale(1); }
     }
-      </style>
-      </head>
+        </style>
+        </head>
 <body oncontextmenu="return false;">
   <video class="bg-video" src="https://www.dropbox.com/scl/fi/3h1mxc1srk6h9vtxftdra/anime-girl-shadow-blade-monochrome-moewalls-com.mp4?rlkey=c5bqn5hvrvhzg7ufn1j3lel92&st=guu8ea5h&raw=1" autoplay loop muted playsinline></video>
   <div class="backdrop"></div>
@@ -525,7 +525,7 @@
     <div class="messages" id="messages">
       <div class="welcome">
         <h2>Anime IA 🎮</h2>
-        <p>Pergunte sobre qualquer jogo, mande um print da tela ou fale no microfone para receber dicas, builds, receitas e segredos.</p>
+        <p>Pergunte sobre qualquer jogo, mande um print da tela ou fale no microfone. Para ativar, envie <b>/key sua_chave</b> no chat.</p>
       </div>
     </div>
 
@@ -565,12 +565,13 @@
   <script>
     const SYSTEM_PROMPT = `Seu nome é Anime IA. Você é um assistente especialista universal em videogames (PC, mobile, consoles, indie, retrô e competitivos).
 Regras de resposta:
+- Sempre que perguntarem quem é o seu criador, quem te criou, quem te fez ou quem é seu dono, responda exatamente: "meu papai feuh".
 - Responda de forma direta, prática, atualizada e fácil de ler no celular.
 - Use listas curtas, passos numerados e negrito para itens, builds, comandos ou locais.
 - Evite spoilers da história, a menos que o usuário peça.
 - Se o usuário mandar uma foto/print da tela do jogo, analise o que está acontecendo e dê a solução imediata.`;
 
-    const DEFAULT_OPENROUTER_KEY = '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';
+    const DEFAULT_API_KEY = '';
 
     const FALLBACK_MODELS = [
       'openrouter/free',
@@ -603,7 +604,7 @@ Regras de resposta:
       if (savedKey && savedKey.trim().startsWith('sk-or-')) {
         return savedKey.trim();
       }
-      return DEFAULT_OPENROUTER_KEY.trim();
+      return DEFAULT_API_KEY.trim();
     }
 
     function selectFixedVoice() {
@@ -615,7 +616,7 @@ Regras de resposta:
       const pool = ptVoices.length > 0 ? ptVoices : voices;
 
       fixedVoice =
-        pool.find(v => /male|homem|felipe|rafael|daniel|pedro|lucas|gabriel|bruno|ricardo|grok/i.test(v.name)) ||
+        pool.find(v => /female|mulher|francisca|camila|vitoria|vitória|leticia|letícia|luciana|maria|ana|clara|sofia|sophia|yuna|haruka/i.test(v.name)) ||
         pool[0];
     }
 
@@ -717,7 +718,7 @@ Regras de resposta:
         container.innerHTML = `
           <div class="welcome">
             <h2>Anime IA 🎮</h2>
-            <p>Pergunte sobre qualquer jogo, mande um print da tela ou fale no microfone para receber dicas, builds, receitas e segredos.</p>
+            <p>Pergunte sobre qualquer jogo, mande um print da tela ou fale no microfone. Para ativar, envie <b>/key sua_chave</b> no chat.</p>
           </div>`;
         return;
       }
@@ -875,8 +876,8 @@ Regras de resposta:
           } else {
             utterance.lang = 'pt-BR';
           }
-          utterance.pitch = 0.92;
-          utterance.rate = 1.04;
+          utterance.pitch = 1.28;
+          utterance.rate = 1.08;
           utterance.onerror = () => playBrowserFallbackAudio(cleanText);
           window.speechSynthesis.speak(utterance);
           return;
@@ -945,8 +946,8 @@ Regras de resposta:
       const rawText = input.value.trim();
       if (!rawText && !attachedImageBase64) return;
 
-      if (rawText.startsWith('/key ')) {
-        const newKey = rawText.replace('/key ', '').trim();
+      if (/^\/key\s+/i.test(rawText)) {
+        const newKey = rawText.replace(/^\/key\s+/i, '').trim();
         input.value = '';
         input.style.height = 'auto';
         if (newKey.startsWith('sk-or-')) {
@@ -965,8 +966,8 @@ Regras de resposta:
       }
 
       const apiKey = getActiveApiKey();
-      if (!apiKey || apiKey === 'COLE_SUA_CHAVE_NOVA_AQUI') {
-        alert('Configure uma chave válida do OpenRouter no código ou envie /key sua_chave no chat.');
+      if (!apiKey) {
+        alert('Nenhuma chave configurada ainda. Envie /key sua_chave no chat para salvar neste aparelho.');
         return;
       }
 
@@ -1032,7 +1033,7 @@ Regras de resposta:
         speakText(reply, false);
       } catch (err) {
         const friendlyError = /user not found/i.test(err.message)
-          ? 'Erro: User not found. Sua chave do OpenRouter foi revogada ou expirou. Gere uma chave nova e envie `/key SUA_CHAVE_AQUI` aqui no chat ou atualize o código.'
+          ? 'Erro: User not found. Essa chave do OpenRouter foi revogada ou não existe mais. Gere uma chave nova e envie /key sua_chave_nova.'
           : `Erro: ${err.message}`;
         chat.messages[chat.messages.length - 1].text = friendlyError;
         saveChats();
@@ -1059,5 +1060,5 @@ Regras de resposta:
     });
   </script>
 </body>
-  </html>
+    </html>
   
